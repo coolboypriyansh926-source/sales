@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vehicle Data Entry — Ultra Compact Mobile</title>
+  <style>
+    :root{
+      --bg:#f6f9fb; --card:#fff; --muted:#6b6b6b; --accent:#0a66c2;
+      --radius:6px; --pad:5px;
+      --font-ui:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Nepali";
+      --small:11px; --base:12px; --label:11px;
+    }
+    *{box-sizing:border-box;font-family:var(--font-ui);-webkit-font-smoothing:antialiased}
+    body{margin:0;background:var(--bg);color:#111;padding:6px;font-size:var(--base)}
+    .wrap{max-width:380px;margin:0 auto;padding:0 6px}
+    header{padding:4px 0 6px}
+    h1{margin:0;font-size:14px;color:var(--accent)}
+    p{margin:3px 0 0;color:var(--muted);font-size:11px}
+
+    .card{background:var(--card);border:1px solid #e2e8f0;border-radius:var(--radius);padding:6px;margin-bottom:10px;box-shadow:0 1px 0 rgba(0,0,0,0.03)}
+    label{display:block;font-size:var(--label);color:#222;margin-bottom:3px}
+    input[type=text], input[type=date], select, textarea{
+      width:100%;padding:5px;border:1px solid #d1d5db;border-radius:6px;background:#fff;font-size:12px;
+    }
+    textarea{min-height:50px;resize:vertical}
+    .row{display:flex;gap:4px}
+    .col{flex:1}
+
+    .radio-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+    .radio-row label{font-size:12px;color:#222}
+
+    .actions{display:flex;gap:6px;margin-top:6px}
+    .btn{flex:1;padding:5px;border-radius:6px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:12px}
+    .btn.ghost{background:#fff;color:#333;border:1px solid #d1d5db}
+    .btn.warn{background:#ef4444}
+    .btn.small{padding:4px;font-size:11px}
+
+    .entry{background:#fff;border:1px solid #e6eef8;border-radius:6px;padding:6px;margin-bottom:6px;font-size:12px}
+    .entry .meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+    .entry .meta .left{font-weight:700;font-size:12px;word-break:break-word}
+    .entry .meta .right{font-size:11px;color:var(--muted)}
+    .entry .body{font-size:11px;color:#222;line-height:1.2em}
+    .entry .body div{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+    .entry .body div strong{min-width:40px}
+
+    .row-actions{display:flex;gap:4px;margin-top:4px;justify-content:flex-end}
+    .row-actions button{padding:4px;border-radius:6px;border:0;font-weight:700;font-size:11px}
+
+    .controls{display:flex;gap:6px;margin-bottom:6px;align-items:center}
+    .search{flex:1;padding:5px;border:1px solid #d1d5db;border-radius:6px;font-size:12px}
+
+    .pagination{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:6px}
+    .pagination button{padding:4px 6px;border-radius:6px;border:1px solid #d1d5db;background:#fff;cursor:pointer;font-size:11px}
+    .pagination button[disabled]{opacity:0.5;cursor:default}
+    .pagination .current{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+    @media (max-width:380px){
+      body{padding:4px}
+      h1{font-size:13px}
+      .btn{font-size:11px;padding:4px}
+      .row{flex-direction:column;gap:3px}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Vehicle Data Entry — Mobile Compact</h1>
+    <p>Recent entries on top. Pagination: 10 per page.</p>
+  </header>
+
+  <section class="card">
+    <form id="form">
+      <label for="datePickup">Date</label>
+      <input id="datePickup" type="date" />
+
+      <label>Model</label>
+      <div class="radio-row">
+        <label><input type="radio" name="model" value="RE" checked /> RE</label>
+        <label><input type="radio" name="model" value="Maxima" /> Maxima</label>
+      </div>
+
+      <div class="row">
+        <div class="col"><label for="engineNo">Eng No</label><input id="engineNo" type="text" /></div>
+        <div class="col"><label for="frameNo">Frame No</label><input id="frameNo" type="text" /></div>
+      </div>
+
+      <div class="row">
+        <div class="col"><label for="regNo">Reg No</label><input id="regNo" type="text" /></div>
+        <div class="col"><label for="batteryNo">Battery</label><input id="batteryNo" type="text" /></div>
+      </div>
+
+      <label for="mfgDate">Mfg Date</label>
+      <input id="mfgDate" type="date" />
+
+      <label>Colour</label>
+      <div class="radio-row">
+        <label><input type="radio" name="colour" value="Blue" checked /> Blue</label>
+        <label><input type="radio" name="colour" value="Red" /> Red</label>
+        <label><input type="radio" name="colour" value="Green" /> Green</label>
+      </div>
+
+      <label for="finance">Finance</label>
+      <select id="finance">
+        <option value="Finance">Finance</option>
+        <option value="Cash">Cash</option>
+        <option value="Exchange">Exchange</option>
+      </select>
+
+      <div class="row">
+        <div class="col"><label for="clientName">Client</label><input id="clientName" type="text" /></div>
+        <div class="col"><label for="contactNo">Contact</label><input id="contactNo" type="text" /></div>
+      </div>
+
+      <label for="address">Address</label><input id="address" type="text" />
+      <label for="salesPerson">Sales</label><input id="salesPerson" type="text" />
+      <label for="remarks">Remarks</label><textarea id="remarks"></textarea>
+
+      <div id="extraCols"></div>
+
+      <div class="actions">
+        <button type="submit" class="btn">Save</button>
+        <button type="button" id="clearBtn" class="btn ghost">Clear</button>
+      </div>
+    </form>
+
+    <div class="controls">
+      <input id="search" class="search" placeholder="Search..." />
+      <button id="addCol" class="btn small">+Col</button>
+    </div>
+  </section>
+
+  <section id="listArea"></section>
+  <div id="pager" class="pagination"></div>
+
+  <section style="margin-top:6px;display:flex;gap:6px;">
+    <button id="backupBtn" class="btn small" style="flex:1">Backup</button>
+    <button id="restoreBtn" class="btn small ghost" style="flex:1">Restore</button>
+    <input id="fileInput" type="file" accept="application/json" style="display:none" />
+    <button id="deleteAll" class="btn small warn" style="flex:1">Delete All</button>
+  </section>
+</div>
+
+<script>
+(() => {
+  const STORAGE='entries_v2', EXTRA='extra_cols_v2', BACKUP='backup_v2', PAGE_SIZE=10;
+  const form=document.getElementById('form'), listArea=document.getElementById('listArea'), pager=document.getElementById('pager');
+  const searchEl=document.getElementById('search'), addColBtn=document.getElementById('addCol'), extraColsContainer=document.getElementById('extraCols');
+  const fileInput=document.getElementById('fileInput');
+  let entries=load(), extraCols=loadExtra(), editingId=null, currentPage=1, filteredRows=[];
+
+  buildExtraInputs(); renderList();
+
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    const data=collect();
+    if(editingId){
+      const idx=entries.findIndex(x=>x.id===editingId);
+      if(idx>-1){ data.id=editingId; data.createdAt=entries[idx].createdAt||Date.now(); entries[idx]=data; editingId=null; alert('Record updated'); }
+    } else { data.id='id_'+Date.now(); data.createdAt=Date.now(); entries.push(data); alert('Saved'); }
+    save(); form.reset(); buildExtraInputs(); currentPage=1; renderList();
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', ()=>{ form.reset(); editingId=null; });
+
+  addColBtn.addEventListener('click', ()=>{
+    const label=prompt('Extra column label:'); if(!label) return;
+    const key=label.trim().replace(/\s+/g,'_'); if(!key) return;
+    if(extraCols.find(c=>c.key===key)){ alert('Column exists'); return; }
+    extraCols.push({key,label});
+    entries.forEach(en=> en[key]=en[key]||'');
+    localStorage.setItem(EXTRA, JSON.stringify(extraCols));
+    save(); buildExtraInputs(); renderList();
+  });
+
+  searchEl.addEventListener('input', ()=>{ currentPage=1; renderList(); });
+
+  document.getElementById('backupBtn').addEventListener('click', ()=>{
+    const blob=new Blob([JSON.stringify(entries,null,2)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Backup.json'; a.click();
+    localStorage.setItem(BACKUP, JSON.stringify(entries));
+    alert('Backup.json overwritten and downloaded');
+  });
+
+  document.getElementById('restoreBtn').addEventListener('click', ()=> fileInput.click());
+  fileInput.addEventListener('change', e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      try{
+        const parsed=JSON.parse(ev.target.result);
+        if(Array.isArray(parsed)){
+          if(confirm('Restore will replace current entries. Continue?')){
+            entries=parsed; save(); currentPage=1; renderList(); alert('Restored'); }
+        } else alert('Invalid backup file');
+      } catch(err){ alert('Invalid JSON file'); }
+    };
+    reader.readAsText(f); fileInput.value='';
+  });
+
+  document.getElementById('deleteAll').addEventListener('click', ()=>{ if(confirm('Delete ALL entries?')){ entries=[]; save(); currentPage=1; renderList(); } });
+
+  function collect(){
+    const get=id=>document.getElementById(id)?.value||'';
+    const model=form.querySelector('input[name="model"]:checked')?.value||'';
+    const colour=form.querySelector('input[name="colour"]:checked')?.value||'';
+    const obj={ datePickup:get('datePickup'), model, engineNo:get('engineNo'), frameNo:get('frameNo'),
+      regNo:get('regNo'), batteryNo:get('batteryNo'), mfgDate:get('mfgDate'), colour, finance:get('finance'),
+      clientName:get('clientName'), address:get('address'), contactNo:get('contactNo'), salesPerson:get('salesPerson'),
+      remarks:get('remarks') };
+    extraCols.forEach(c=> obj[c.key]=document.getElementById('extra_'+c.key)?.value||'');
+    return obj;
+  }
+
+  function renderList(){
+    const q=searchEl.value.trim().toLowerCase();
+    listArea.innerHTML='';
+    const rows=[...entries].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    const visible=rows.filter(entry=>!q||JSON.stringify(entry).toLowerCase().includes(q));
+    filteredRows=visible;
+    const total=visible.length;
+    const totalPages=Math.max(1, Math.ceil(total/PAGE_SIZE));
+    if(currentPage>totalPages) currentPage=totalPages;
+    const start=(currentPage-1)*PAGE_SIZE;
+    const pageSlice=visible.slice(start,start+PAGE_SIZE);
+
+    pageSlice.forEach(entry=>{
+      const div=document.createElement('div'); div.className='entry';
+      const meta=document.createElement('div'); meta.className='meta';
+      const left=document.createElement('div'); left.className='left'; left.textContent=entry.clientName||'(No name)';
+      const right=document.createElement('div'); right.className='right'; right.textContent=entry.datePickup||(entry.createdAt?new Date(entry.createdAt).toLocaleDateString():'');
+      meta.append(left,right); div.appendChild(meta);
+
+      const body=document.createElement('div'); body.className='body';
+      body.innerHTML=`<div><strong>Mod:</strong>${escape(entry.model)} <strong>Reg:</strong>${escape(entry.regNo)} <strong>Eng:</strong>${escape(entry.engineNo)}</div>
+      <div><strong>Frame:</strong>${escape(entry.frameNo)} <strong>Bat:</strong>${escape(entry.batteryNo)} <strong>Mfg:</strong>${escape(entry.mfgDate)}</div>
+      <div><strong>Col:</strong>${escape(entry.colour)} <strong>Fin:</strong>${escape(entry.finance)}</div>
+      <div><strong>Contact:</strong>${escape(entry.contactNo)} <strong>Sales:</strong>${escape(entry.salesPerson)}</div>
+      <div><strong>Addr:</strong>${escape(entry.address)}</div>
+      <div><strong>Remarks:</strong>${escape(entry.remarks)}</div>`;
+      if(extraCols.length){
+        const exDiv=document.createElement('div'); exDiv.style.marginTop='4px'; exDiv.style.fontSize='11px';
+        exDiv.innerHTML='<strong>Extra:</strong> '+extraCols.map(c=>`${escape(c.label)}:${escape(entry[c.key]||'')}`).join(' | ');
+        body.appendChild(exDiv);
+      }
+      div.appendChild(body);
+
+      const actions=document.createElement('div'); actions.className='row-actions';
+      const editBtn=document.createElement('button'); editBtn.className='edit'; editBtn.textContent='Edit'; editBtn.addEventListener('click', ()=> startEdit(entry.id));
+      const delBtn=document.createElement('button'); delBtn.className='del'; delBtn.textContent='Del'; delBtn.addEventListener('click', ()=> doDelete(entry.id));
+      actions.append(editBtn,delBtn); div.appendChild(actions);
+
+      listArea.appendChild(div);
+    });
+
+    if(listArea.innerHTML==='') listArea.innerHTML='<p style="color:#666">No entries yet.</p>';
+    renderPager(total,totalPages);
+  }
+
+  function renderPager(totalCount,totalPages){
+    pager.innerHTML='';
+    if(totalCount===0) return;
+    const prev=document.createElement('button'); prev.textContent='⬅ Prev'; prev.disabled=currentPage===1; prev.addEventListener('click',()=>{if(currentPage>1) currentPage--; renderList();}); pager.appendChild(prev);
+    const makePageBtn=p=>{const b=document.createElement('button');b.textContent=p;if(p===currentPage)b.className='current';b.addEventListener('click',()=>{currentPage=p; renderList();});return b;};
+    if(totalPages<=7){for(let i=1;i<=totalPages;i++)pager.appendChild(makePageBtn(i));}else{pager.appendChild(makePageBtn(1));pager.appendChild(makePageBtn(2));
+      if(currentPage>4){const dots=document.createElement('span');dots.textContent='...';dots.style.padding='4px 6px';pager.appendChild(dots);}
+      const start=Math.max(3,currentPage-1);const end=Math.min(totalPages-2,currentPage+1);
+      for(let i=start;i<=end;i++)pager.appendChild(makePageBtn(i));
+      if(currentPage<totalPages-3){const dots2=document.createElement('span');dots2.textContent='...';dots2.style.padding='4px 6px';pager.appendChild(dots2);}
+      pager.appendChild(makePageBtn(totalPages-1));pager.appendChild(makePageBtn(totalPages));
+    }
+    const next=document.createElement('button'); next.textContent='Next ➡'; next.disabled=currentPage===totalPages; next.addEventListener('click',()=>{if(currentPage<totalPages) currentPage++; renderList();}); pager.appendChild(next);
+
+    const info=document.createElement('div'); info.style.marginLeft='6px'; info.style.color='var(--muted)'; info.style.fontSize='11px';
+    const from=(currentPage-1)*PAGE_SIZE+1; const to=Math.min(totalCount,currentPage*PAGE_SIZE);
+    info.textContent=`Showing ${from}-${to} of ${totalCount}`; pager.appendChild(info);
+  }
+
+  function startEdit(id){ const row=entries.find(r=>r.id===id); if(!row) return; editingId=id;
+    document.getElementById('datePickup').value=row.datePickup||''; if(row.model){ const m=form.querySelector(`input[name="model"][value="${row.model}"]`); if(m)m.checked=true;}
+    document.getElementById('engineNo').value=row.engineNo||''; document.getElementById('frameNo').value=row.frameNo||'';
+    document.getElementById('regNo').value=row.regNo||''; document.getElementById('batteryNo').value=row.batteryNo||'';
+    document.getElementById('mfgDate').value=row.mfgDate||''; if(row.colour){ const c=form.querySelector(`input[name="colour"][value="${row.colour}"]`); if(c)c.checked=true;}
+    document.getElementById('finance').value=row.finance||'Finance'; document.getElementById('clientName').value=row.clientName||'';
+    document.getElementById('address').value=row.address||''; document.getElementById('contactNo').value=row.contactNo||'';
+    document.getElementById('salesPerson').value=row.salesPerson||''; document.getElementById('remarks').value=row.remarks||'';
+    extraCols.forEach(c=>{ const el=document.getElementById('extra_'+c.key); if(el) el.value=row[c.key]||''; });
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function doDelete(id){ if(!confirm('Delete this record?')) return; entries=entries.filter(e=>e.id!==id); save(); renderList(); }
+
+  function buildExtraInputs(){ extraCols=loadExtra(); extraColsContainer.innerHTML=''; if(extraCols.length){ extraCols.forEach(c=>{ const lab=document.createElement('label'); lab.textContent=c.label; lab.style.marginTop='6px'; lab.style.fontSize='11px'; const inp=document.createElement('input'); inp.type='text'; inp.id='extra_'+c.key; inp.placeholder=c.label; inp.style.marginTop='4px'; extraColsContainer.appendChild(lab); extraColsContainer.appendChild(inp);});}}
+
+  function save(){ localStorage.setItem(STORAGE, JSON.stringify(entries)); }
+  function load(){ try{ return JSON.parse(localStorage.getItem(STORAGE)||'[]') }catch(e){return []} }
+  function loadExtra(){ try{ return JSON.parse(localStorage.getItem(EXTRA)||'[]') }catch(e){return []} }
+  function escape(s){ if(!s&&s!==0) return ''; return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c])); }
+
+})();
+</script>
+</body>
+</html>
